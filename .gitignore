@@ -1,0 +1,19 @@
+# Compiled binaries
+/build/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Temporary debug/test scripts and outputs
+/.tmp_debug/
+
+# IDE / editor workspace data
+/.codeartsdoer/
+/.codegraph/
+
+# Local policy configs (keep the example)
+/policy.yaml
+/policy.yml
+/policy.json
+!/policy.example.yaml

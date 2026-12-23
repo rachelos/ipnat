@@ -1,0 +1,20 @@
+listen: ":8080"
+protocol: tcp
+target: 127.0.0.1:9000          # 未识别协议走默认端口
+sniff_timeout: 500ms
+allow: [192.168.0.0/16, 10.0.0.1]
+routes:
+  ssh: 127.0.0.1:22
+  http: 127.0.0.1:80
+  https: 127.0.0.1:443
+  ftp: 127.0.0.1:21
+  mysql: 127.0.0.1:3306
+rules:
+  - name: office-ssh
+    allow: [192.168.1.0/24]
+    protocol: ssh                # IP + 协议联合命中，优先级高于 routes
+    target: 127.0.0.1:2222
+  - name: db-host
+    allow: [10.0.0.5]
+    protocol: mysql              # 为该 IP 固定绑定服务端优先协议
+    target: 127.0.0.1:3307
