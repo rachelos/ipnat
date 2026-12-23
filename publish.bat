@@ -6,7 +6,10 @@ echo =========================================
 echo  Publish ipnat to Git
 echo =========================================
 
-where git >nul 2>&1
+git --version >nul 2>&1
+if errorlevel 1 (
+    if exist "D://Programs//Git//cmd//git.exe" set "PATH=D://Programs//Git//cmd;%PATH%"/r/n)
+git --version >nul 2>&1
 if errorlevel 1 (
     echo [ERROR] git is not installed or not in PATH.
     goto :fail
